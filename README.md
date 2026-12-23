@@ -1,97 +1,92 @@
-PG Maintain Monitor 🏠
+# PG Maintain Monitor
 
-A full-stack web application to manage PG/Hostel maintenance, track issues, store tenant details, and simplify admin work.
-Built using Java Spring Boot, HTML/CSS/JS, and MySQL.
+A small full-stack PG/hostel record-management project with a Spring Boot REST API, a browser-based frontend, and MySQL persistence.
 
-🚀 Features
+## Current functionality
 
-📝 Add & manage tenant details
+- Add, list, update, and delete student/tenant records.
+- Store name, room number, mobile number, fee amount, and fee-paid status.
+- Search and filter records in the frontend, including fee status.
+- View basic dashboard counts.
 
-🛠️ Track PG issues (maintenance requests)
+> Scope note: the current backend manages student and fee records. Maintenance-ticket tracking, authentication, and role-based access are not implemented yet.
 
-📊 Status updates – Pending / In-Progress / Completed
+## Technology
 
-💾 MySQL database integration
+- Java 17 and Spring Boot
+- Spring Web and Spring Data JPA
+- MySQL
+- HTML, CSS, and vanilla JavaScript
+- Maven
 
-🔐 Secure backend with Spring Boot
+## Repository layout
 
-🌐 Clean and simple user-friendly UI
-
-🛠️ Tech Stack
-Frontend
-
-HTML5
-
-CSS3
-
-JavaScript
-
-Backend
-
-Spring Boot (Java)
-
-Spring MVC
-
-Spring JPA / Hibernate
-
-Database
-
-MySQL Workbench
-
-📂 Project Structure
+```text
 pg-maintain-monitor/
-│── pgdata-frontend/
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-│
-│── pgdata/       # Backend Spring Boot
-│   ├── src/
+├── pgdata/                 # Spring Boot backend
 │   ├── pom.xml
-│   └── application.properties
-│
-│── README.md
+│   └── src/
+└── pgdata-frontend/        # Browser frontend
+    ├── index.html
+    ├── script.js
+    └── style.css
+```
 
-⚙️ Setup Instructions
-1️⃣ Clone Repository
-git clone https://github.com/Janardhan493/pg-maintain-monitor.git
+## Run locally
 
-2️⃣ Configure Database (MySQL)
+### 1. Requirements
 
-Create a MySQL database:
+Install JDK 17, Maven, and MySQL.
 
-CREATE DATABASE pgmonitor;
+### 2. Create the database
 
-3️⃣ Update application.properties
-spring.datasource.url=jdbc:mysql://localhost:3306/pgmonitor
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
-spring.jpa.hibernate.ddl-auto=update
+```sql
+CREATE DATABASE pgdata;
+```
 
-4️⃣ Run Backend
+### 3. Configure database environment variables
+
+The backend reads its connection settings from environment variables. The URL defaults to the local database shown below; username and password must be set.
+
+PowerShell (current terminal only):
+
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/pgdata"
+$env:DB_USERNAME = "your_mysql_username"
+$env:DB_PASSWORD = "your_mysql_password"
+```
+
+Do not commit real credentials to Git.
+
+### 4. Start the backend
+
+```powershell
+cd pgdata
 mvn spring-boot:run
+```
 
-5️⃣ Run Frontend
+The backend runs on port 8080.
 
-Open:
+### 5. Open the frontend
 
-pgdata-frontend/index.html
+Open `pgdata-frontend/index.html` in a browser while the backend is running.
 
-🔮 Future Enhancements
+## REST API
 
-User login system
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/students/add` | Add a record |
+| GET | `/students/students` | List records |
+| PUT | `/students/update/{id}` | Update a record |
+| DELETE | `/students/delete/{id}` | Delete a record |
 
-Automated email alerts
+## Future improvements
 
-Payment & billing module
+- Add maintenance request records and status workflow.
+- Add authentication and authorization.
+- Replace fee amounts represented as floating-point values with `BigDecimal`.
+- Add request validation, automated tests, and centralized error handling.
 
-Dashboard with charts
+## Author
 
-Admin-only access panel
-
-📧 Contact
-
-Janardhan
-📩 Email: janardhan59w@gmail.com
-
-💻 GitHub: Janardhan493
+Janardhan — [GitHub](https://github.com/Janardhan493)
